@@ -1,24 +1,21 @@
 #!/usr/bin/env python3
-"""Generate Baby Skeletons' mod menu icon: a grown skeleton's face, and a baby's beside it.
+"""Generate Baby Skeletons' mod menu icon: a grown skeleton and a baby one beside it, each with its bow,
+standing on night grass under the moon.
 
-Both faces are cut from the vanilla skeleton texture, so the icon cannot drift from what the
-game draws. The baby is exactly half the grown one - sixteen pixels against eight, before the
-icon is scaled up - because half is what a baby is. They sit on a night sky rather than filled
-to the edges, which is what gives the skulls an outline at listing size, and it is night when
-skeletons are out.
+Both are drawn front on from the real models, one scale for the scene: three pixels to a model unit. The
+grown one is the vanilla skeleton's cubes, each front face cut from the vanilla texture. The baby is the
+same cubes put through the mod's own Pandorical baby model (assets/.../pandorical/entity_models/
+baby_skeleton.json): a three-quarter head on a half-width, stubbier body, so it reads as a baby rather
+than a grown skeleton shrunk, the way the game draws it. The baby's bow is half the grown one's.
 
-Built on a 32-pixel canvas rather than beets-bears' 16, so that both faces are whole multiples
-of the 8-pixel original: nearest neighbour at 2x and 1x, never a resample that drops a row of
-the skull.
-
-Pure stdlib PNG reader and writer (zlib + struct) so it runs without Pillow, the same
-script generated art approach as the rest of the suite. Deterministic: re-running produces
-identical bytes.
+Pure stdlib PNG reader and writer (zlib + struct) so it runs without Pillow, the same script generated
+art approach as the rest of the suite. Deterministic: re-running produces identical bytes.
 
 Usage: python3 generate_icon.py [path/to/minecraft.jar]
 """
 
 import glob
+import json
 import os
 import struct
 import sys
@@ -202,8 +199,6 @@ def scale(pixels, n):
     return [[px for px in row for _ in range(n)] for row in pixels for _ in range(n)]
 
 
-def blank(size=16):
-    return [[CLEAR] * size for _ in range(size)]
 
 
 def stamp(sprite, art, left, top):
@@ -221,10 +216,6 @@ def crop(pixels, left, top, width, height):
 
 
 
-def here(path):
-    """A texture this mod ships, read from the repo rather than the jar."""
-    with open(os.path.join(HERE, path), "rb") as f:
-        return decode_png(f.read())
 
 
 def sample(pixels, width, height):
@@ -234,20 +225,97 @@ def sample(pixels, width, height):
             for y in range(height)]
 
 
-def fill(colour, size=16):
-    return [[colour] * size for _ in range(size)]
+
+SKY = (24, 28, 48, 255)
+RIM = (8, 9, 16, 255)        # a one pixel edge round the figures, so they hold at 32px
+SCALE = 3                    # pixels to a model unit, for everything in the scene
+GROUND = 120                 # where the grass starts, the feet on it
+MODELS = "src/main/resources/assets/baby-skeletons-justfatlard/pandorical/entity_models/"
+
+# Each cube of the vanilla skeleton: its front face on the 64x32 sheet (left, top, width,
+# height), and the box it covers seen front on, in model units (x from the centre line,
+# y down from the top of the head, the feet at 24).
+PARTS = {
+    "head": ((8, 8, 8, 8), (-4, -8, 4, 0)),
+    "body": ((20, 20, 8, 12), (-4, 0, 4, 12)),
+    "right_arm": ((42, 18, 2, 12), (-6, 0, -4, 12)),
+    "left_arm": ((42, 18, 2, 12), (4, 0, 6, 12)),
+    "right_leg": ((2, 18, 2, 12), (-3, 12, -1, 24)),
+    "left_leg": ((2, 18, 2, 12), (1, 12, 3, 24)),
+}
+RIBS_BACK = (32, 20, 8, 12)  # the back of the ribcage, seen through the gaps in the front
 
 
-NIGHT = (24, 28, 48, 255)
-FACE = (8, 8, 8, 8)      # the head's front, on the entity sheet: left, top, width, height
+def to_pixels(centre, x, y):
+    return int(round(centre + x * SCALE)), int(round(GROUND - (24 - y) * SCALE))
+
+
+def put_face(layer, face, centre, box, mirror=False):
+    """One cube's front face, its texels spread over the box it covers."""
+    (l, t), (r, b) = to_pixels(centre, *box[:2]), to_pixels(centre, *box[2:])
+    if mirror:
+        face = [row[::-1] for row in face]
+    stamp(layer, sample(face, r - l, b - t), l, t)
+
+
+def skeleton(layer, centre, baby=False):
+    """A skeleton front on, its centre line at pixel column `centre`. A baby's cubes
+    go through the mod's baby model: scaled about the model's origin, then moved
+    down by its offset, which stands it on the same ground."""
+    skin = vanilla("entity/skeleton/skeleton.png")
+    transforms = {}
+    if baby:
+        with open(os.path.join(HERE, MODELS, "baby_skeleton.json")) as f:
+            transforms = json.load(f)["transforms"]
+    for name, (uv, (x0, y0, x1, y1)) in PARTS.items():
+        if name in transforms:
+            sx, sy, _ = transforms[name]["scale"]
+            oy = transforms[name]["offset"][1]
+            x0, x1, y0, y1 = x0 * sx, x1 * sx, y0 * sy + oy, y1 * sy + oy
+        if name == "body":
+            put_face(layer, crop(skin, *RIBS_BACK), centre, (x0, y0, x1, y1), mirror=True)
+        put_face(layer, crop(skin, *uv), centre, (x0, y0, x1, y1), mirror=name.startswith("left"))
+    hand_x, hand_y = PARTS["right_arm"][1][0] + 1, PARTS["right_arm"][1][3]
+    if baby:
+        sx, sy, _ = transforms["right_arm"]["scale"]
+        hand_x, hand_y = hand_x * sx, hand_y * sy + transforms["right_arm"]["offset"][1]
+    # The bow in its right hand, the grip (the middle of the limb) over the hand:
+    # two pixels to a texel for the grown one, one for the baby.
+    n = 1 if baby else 2
+    l, t = to_pixels(centre, hand_x, hand_y)
+    stamp(layer, scale(vanilla("item/bow.png"), n), l - 5 * n, t - 6 * n)
+
+
+def outline(layer):
+    h, w = len(layer), len(layer[0])
+    out = [row[:] for row in layer]
+    for y in range(h):
+        for x in range(w):
+            if layer[y][x][3]:
+                continue
+            if any(0 <= y + dy < h and 0 <= x + dx < w and layer[y + dy][x + dx][3]
+                   for dy, dx in ((-1, 0), (1, 0), (0, -1), (0, 1))):
+                out[y][x] = RIM
+    return out
 
 
 def build_icon():
-    sprite = fill(NIGHT, 32)
-    skull = crop(vanilla("entity/skeleton/skeleton.png"), *FACE)
-    stamp(sprite, scale(skull, 2), 3, 5)      # grown: 16 pixels
-    stamp(sprite, skull, 21, 19)              # baby: 8, half of it
-    return scale(sprite, 4)
+    canvas = [[SKY] * 128 for _ in range(128)]
+    # The full moon, cut out of its glow, up in the corner the figures leave open.
+    moon = crop(vanilla("environment/celestial/moon/full_moon.png"), 12, 12, 8, 8)
+    stamp(canvas, scale(moon, 3), 90, 12)
+    # Grass at night: a strip of grass block sides, dimmed.
+    grass = scale(vanilla("block/grass_block_side.png"), 2)
+    dim = [[tuple(c * 3 // 5 for c in px[:3]) + (255,) for px in row] for row in grass]
+    for x in range(0, 128, 32):
+        stamp(canvas, dim[:128 - GROUND], x, GROUND)
+    # The grown skeleton left of centre, the baby fifteen units to its right.
+    figures = [[CLEAR] * 128 for _ in range(128)]
+    skeleton(figures, 38)
+    skeleton(figures, 38 + 15 * SCALE, baby=True)
+    stamp(canvas, outline(figures), 0, 0)
+    return canvas
+
 
 if __name__ == "__main__":
     icon = build_icon()
