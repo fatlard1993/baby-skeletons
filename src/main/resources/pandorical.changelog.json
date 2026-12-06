@@ -3,6 +3,10 @@
 		"Every so often a skeleton comes out half-size: frailer, still firing whatever its kind fires, and once in a while riding something."
 	],
 	"versions": {
+		"1.1.7": [
+			"Builds against Fabric API 0.168.0 and Loader 0.20.1, the suite's pin.",
+			"Needs pandorical 15.17.0, the first that draws a baby in its own baby model, and always gives it that model instead of asking which pandorical is running."
+		],
 		"1.1.6": [
 			"A mod menu icon: a grown skeleton and a baby beside it, each with its bow, on night grass under the moon."
 		],
