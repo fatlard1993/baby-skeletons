@@ -1,5 +1,6 @@
 {
   "demo": {
+    "guide": { "name": "Bones", "disguise": "minecraft:skeleton" },
     "name": "Baby Skeletons",
     "icon": "minecraft:skeleton_spawn_egg",
     "about": [
