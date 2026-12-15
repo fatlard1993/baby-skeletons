@@ -10,9 +10,6 @@
 		"1.1.8": [
 			"The demo's guide is Bones as a skeleton, where npcd is installed."
 		],
-		"1.1.7": [
-			"Needs pandorical 15.17.0, the first that draws a baby in its own baby model, and always gives it that model instead of asking which pandorical is running."
-		],
 		"1.1.4": [
 			"A demo to play in PvP Dimensions' onboarding."
 		],
