@@ -2,15 +2,13 @@
 
 Now and then a skeleton comes out half-size: frailer, with a weaker bow, still firing whatever its kind fires, and once in a while riding something.
 
-## What This Mod Does
-
 Zombies have had babies for as long as anyone can remember, and they are the most frightening thing a zombie does. Skeletons never got them. This gives every kind of skeleton a baby: a small thing that is harder to hit than it is to kill, and that now and then turns up on a chicken, a goat kid or a frog, the way a baby zombie turns up on a chicken.
 
-Server-side; Pandorical carries the client's half, and draws each baby as a baby rather than a grown skeleton shrunk.
+Each is drawn as a baby, a big head on a small body, not a grown skeleton shrunk.
 
 ## Which Skeletons
 
-Every hostile skeleton in the game has babies: the skeleton, the stray, the bogged, the parched and the wither skeleton, as of the version this mod targets (`gradle.properties`). It goes by what a mob *is* rather than a list, so a kind of skeleton added later has babies without anybody remembering to say so. The skeleton horse is not one of them: it is a horse.
+Every hostile skeleton in the game has babies: the skeleton, the stray, the bogged, the parched and the wither skeleton. The skeleton horse is not one of them: it is a horse.
 
 A baby keeps everything its kind has, because it is that kind:
 
@@ -35,7 +33,7 @@ A baby keeps everything its kind has, because it is that kind:
 
 The speed and the experience are the baby zombie's own numbers, applied the same way.
 
-**Only a baby that fights hand to hand is quick.** A baby zombie is frightening because it closes the distance before you can back away; an archer has no distance to close, because it stops and shoots. So the baby wither skeleton runs, and the archers walk at a grown skeleton's pace. It goes by what the baby is holding rather than by its kind, and changes the moment that does: a wither skeleton that picks up a bow slows to a walk, and a skeleton that picks up a sword starts to run. A baby saved before this was decided by weapon loses the speed it no longer has a use for the next time it loads.
+**Only a baby that fights hand to hand is quick.** A baby zombie is frightening because it closes the distance before you can back away; an archer has no distance to close, because it stops and shoots. So the baby wither skeleton runs, and the archers walk at a grown skeleton's pace. It goes by what the baby is holding rather than by its kind, and changes the moment that does: a wither skeleton that picks up a bow slows to a walk, and a skeleton that picks up a sword starts to run.
 
 **A weaker draw is a shorter reach.** The arrow leaves at three quarters of the speed, which hits about a quarter softer and falls short of anything a grown skeleton could reach. The baby still aims like a grown one, which assumes the full draw, so past about ten blocks its arrows land at your feet.
 
@@ -45,12 +43,7 @@ The speed and the experience are the baby zombie's own numbers, applied the same
 
 **About one skeleton in twenty comes out a baby**, the same odds as a baby zombie. That goes for every way a skeleton is finished spawning: the night, spawners, trial spawners, structures, a spawn egg on the ground and `/summon`. That includes the skeleton the game sits on a spider jockey and the parched it sits on a husk's camel, which the game finishes as ordinary spawns, so now and then a spider carries a baby. A skeleton trap's horsemen and a skeleton freezing into a stray are never rolled; a frozen baby skeleton becomes a baby stray, and a grown one does not shrink.
 
-**For a baby for certain:**
-
-- **Use a spawn egg on a grown skeleton.** It hatches a baby of that kind, bow and all, the way an egg used on a zombie hatches a baby zombie.
-- **`/summon skeleton ~ ~ ~ {Tags:["baby_skeleton"]}`**, with any kind of skeleton.
-
-Which skeleton is a baby is written on it as a scoreboard tag, `baby_skeleton`. Tags are saved with the mob by the game itself and can be read or set with `/tag`. A skeleton that has the tag added by hand turns small the next time it loads.
+**For a baby for certain, use a spawn egg on a grown skeleton.** It hatches a baby of that kind, bow and all, the way an egg used on a zombie hatches a baby zombie.
 
 ## Jockeys
 
@@ -79,8 +72,6 @@ A bogged's calf is red or brown, as often as each: the bogged wears one mushroom
 
 **A jockey goes when nobody is near,** as a vanilla one does, but never from under its rider. The baby despawns as any skeleton does, and its mount, once it is alone, follows. A mount whose rider was killed stays a jockey's, as vanilla's chicken does: a chicken lays no eggs and is worth ten experience, and any of them despawns rather than staying for good, as an animal would.
 
-A jockey put together by hand works the same, with the baby steering and its mount's own will put away: `/summon frog ~ ~ ~ {Passengers:[{id:"bogged",Tags:["baby_skeleton"]}]}`. Add the tag `baby_skeleton_mount` to the mount for it to despawn as a jockey does. Nothing climbs on anything by itself after it has spawned; a baby zombie does not either.
-
 ## Drops
 
 Vanilla's, unchanged: a baby drops what a grown one of its kind drops. It is worth two and a half times the experience.
@@ -93,11 +84,13 @@ The card is the only place the word appears, deliberately. A custom name would f
 
 ## What One Looks Like
 
-**With Pandorical**, a baby skeleton is shaped like a baby zombie: a big head on a small body, with short legs, standing as tall as a baby zombie beside it. Every kind keeps its own look, painted with its own texture: the stray in its coat, the bogged with its mushrooms (gone once it is sheared), the parched, and the wither skeleton a fifth bigger, as a grown one is. It walks, aims and swings as a skeleton does. Armour is a grown skeleton's, fitted to the baby's shape, and a bow or sword is held at its usual size, as a baby zombie holds one.
+A baby skeleton is shaped like a baby zombie: a big head on a small body, with short legs, standing as tall as a baby zombie beside it. Every kind keeps its own look, painted with its own texture: the stray in its coat, the bogged with its mushrooms (gone once it is sheared), the parched, and the wither skeleton a fifth bigger, as a grown one is. It walks, aims and swings as a skeleton does. Armour is a grown skeleton's, fitted to the baby's shape, and a bow or sword is held at its usual size, as a baby zombie holds one.
 
-**Without it**, on a vanilla client or one with a Pandorical too old to know babies, a baby is a grown skeleton at half size: the same height, with a smaller head and longer legs. Nothing else differs. The hitbox, the speed, the bow and the health are the server's, and the same for every client.
+## For server owners
 
-## None Of Them Is A New Mob
+Server-side; Pandorical carries the client's half.
+
+### None Of Them Is A New Mob
 
 A baby is the game's own skeleton, at half the size. A server-side mod cannot hand a vanilla client a new creature to draw, and it does not need to: size travels as one of the game's own attributes, which every client already knows how to draw. The bow shrinks with the hand holding it, and the hitbox with the body. This mod ships a baby skeleton model, the skeleton's own parts moved and resized to a baby zombie's proportions, and Pandorical draws babies with it, at a baby zombie's size rather than half of one.
 
@@ -105,7 +98,7 @@ So a baby is everything its kind is. A command that finds strays finds baby stra
 
 **Removing this mod leaves its babies small.** The size, health and speed are saved on the mob, so they stay, but the weaker bow goes, and so does the extra experience. Jockeys stay mounted, and their mounts go back to thinking for themselves; a young mount stays young until a golden dandelion lifts its lock.
 
-## Pandorical
+### Pandorical
 
 Pandorical is required on the server; the mod will not load without it. It introduces the mod to players who join, and tells returning players what changed.
 
@@ -113,10 +106,18 @@ Pandorical is required on the server; the mod will not load without it. It intro
 
 **Without Pandorical client-side**, nothing about the babies is lost but their proportions. They are half-size on every client, vanilla included, because size is part of the game's own protocol.
 
-## Development
+On a vanilla client or one with a Pandorical too old to know babies, a baby is a grown skeleton at half size: the same height, with a smaller head and longer legs. Nothing else differs. The hitbox, the speed, the bow and the health are the server's, and the same for every client.
+
+### Commands
+
+For a baby for certain: `/summon skeleton ~ ~ ~ {Tags:["baby_skeleton"]}`, with any kind of skeleton. Which skeleton is a baby is written on it as a scoreboard tag, `baby_skeleton`. Tags are saved with the mob by the game itself and can be read or set with `/tag`. A skeleton that has the tag added by hand turns small the next time it loads.
+
+A jockey put together by hand works the same, with the baby steering and its mount's own will put away: `/summon frog ~ ~ ~ {Passengers:[{id:"bogged",Tags:["baby_skeleton"]}]}`. Add the tag `baby_skeleton_mount` to the mount for it to despawn as a jockey does. Nothing climbs on anything by itself after it has spawned; a baby zombie does not either.
+
+### Development
 
 Building, the icon and the tests are in [DEVELOPMENT.md](DEVELOPMENT.md).
 
-## License
+### License
 
 MIT, see [LICENSE](LICENSE).
