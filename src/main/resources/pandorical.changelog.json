@@ -13,14 +13,8 @@
 		"1.1.7": [
 			"Needs pandorical 15.17.0, the first that draws a baby in its own baby model, and always gives it that model instead of asking which pandorical is running."
 		],
-		"1.1.6": [
-			"A mod menu icon: a grown skeleton and a baby beside it, each with its bow, on night grass under the moon."
-		],
 		"1.1.4": [
 			"A demo to play in PvP Dimensions' onboarding."
-		],
-		"1.1.1": [
-			"Works with Pandorical as old as 15.13.0. Before 15.16 a baby is drawn as a grown skeleton at half size, rather than in its own baby shape."
 		],
 		"1.1.0": [
 			"A baby skeleton looks like a baby now: a big head on a small body, the size of a baby zombie beside it, its armour fitted to it. It used to be a grown skeleton shrunk.",
