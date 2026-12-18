@@ -1,6 +1,6 @@
 # Baby Skeletons
 
-<a href="https://fatlard1993.github.io/ender-index/mod/github/fatlard1993/baby-skeletons"><img src="https://fatlard1993.github.io/ender-index/badge.svg" alt="Listed on ender index" height="20"></a>
+<a href="https://fatlard1993.github.io/ender-index/mod/github/fatlard1993/baby-skeletons"><img src="https://fatlard1993.github.io/ender-index/badge.svg" alt="Get it on ender index"></a>
 
 Now and then a skeleton comes out half-size: frailer, with a weaker bow, still firing whatever its kind fires, and once in a while riding something.
 
