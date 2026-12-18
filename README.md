@@ -4,6 +4,8 @@
 
 Now and then a skeleton comes out half-size: frailer, with a weaker bow, still firing whatever its kind fires, and once in a while riding something.
 
+![A baby zombie beside a baby skeleton, a baby stray and a baby wither skeleton holding a wooden sword, all the same small size, each a big head on a short body](screenshots/baby-skeleton-model.jpg)
+
 Zombies have had babies for as long as anyone can remember, and they are the most frightening thing a zombie does. Skeletons never got them. This gives every kind of skeleton a baby: a small thing that is harder to hit than it is to kill, and that now and then turns up on a chicken, a goat kid or a frog, the way a baby zombie turns up on a chicken.
 
 Each is drawn as a baby, a big head on a small body, not a grown skeleton shrunk.
@@ -48,6 +50,8 @@ The speed and the experience are the baby zombie's own numbers, applied the same
 **For a baby for certain, use a spawn egg on a grown skeleton.** It hatches a baby of that kind, bow and all, the way an egg used on a zombie hatches a baby zombie. Or summon one already wearing the tag that makes it a baby: `/summon skeleton ~ ~ ~ {Tags:["baby_skeleton"]}`, with any kind of skeleton.
 
 ## Jockeys
+
+![Baby skeletons of every kind riding chickens, and in front of them a baby skeleton on a cave spider, a baby stray on a goat kid, a baby bogged on a frog and on a mooshroom calf, a baby parched on an armadillo and a baby wither skeleton on a baby hoglin](screenshots/baby-jockeys.jpg)
 
 **A baby rides as often as a baby zombie does,** by the baby zombie's own two rolls. As it spawns, one baby in twenty looks for something to ride within five blocks that nobody is riding, and climbs on the first it finds; if there is nothing, that is the end of it. Failing that, another one in twenty brings its mount with it. On open ground that is a little under one baby in twenty, about one skeleton in four hundred, and more where there is something about to climb on. Every way a baby is born rolls it, a spawn egg used on a grown skeleton included.
 
