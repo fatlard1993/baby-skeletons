@@ -16,6 +16,7 @@ import net.fabricmc.fabric.api.client.gametest.v1.context.ClientGameTestContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestServerConnection;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestServerContext;
 import net.fabricmc.fabric.api.client.gametest.v1.context.TestSingleplayerContext;
+import net.fabricmc.fabric.api.client.gametest.v1.screenshot.TestScreenshotOptions;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.builders.CubeDeformation;
@@ -144,18 +145,21 @@ public final class BabiesLookLikeBabies implements FabricClientGameTest {
 			Path shot = Pictures.shoot(context, connection, "baby-skeleton-model");
 			keep(shot, "baby-skeleton-model.png");
 
-			// Armour, for the eye: the baby skeleton and the baby zombie in iron.
-			server.runOnServer(s -> {
-				for (String name : List.of("baby zombie", "skeleton")) {
-					LivingEntity mob = (LivingEntity) s.overworld().getEntity(ids.get(name));
-					mob.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.IRON_HELMET));
-					mob.setItemSlot(EquipmentSlot.CHEST, new ItemStack(Items.IRON_CHESTPLATE));
-					mob.setItemSlot(EquipmentSlot.LEGS, new ItemStack(Items.IRON_LEGGINGS));
-					mob.setItemSlot(EquipmentSlot.FEET, new ItemStack(Items.IRON_BOOTS));
-				}
-			});
-			Pictures.look(server, Vec3.atBottomCenterOf(base).add(-1.6, 0.1, 2.6), Vec3.atBottomCenterOf(base).add(-1.6, 0.55, 0));
-			keep(Pictures.shoot(context, connection, "baby-skeleton-armor"), "baby-skeleton-armor.png");
+			// Armour, for the eye: the baby skeleton and the baby zombie in iron. A pictures run's
+			// alone, and left in the run folder.
+			if (Pictures.wanted()) {
+				server.runOnServer(s -> {
+					for (String name : List.of("baby zombie", "skeleton")) {
+						LivingEntity mob = (LivingEntity) s.overworld().getEntity(ids.get(name));
+						mob.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.IRON_HELMET));
+						mob.setItemSlot(EquipmentSlot.CHEST, new ItemStack(Items.IRON_CHESTPLATE));
+						mob.setItemSlot(EquipmentSlot.LEGS, new ItemStack(Items.IRON_LEGGINGS));
+						mob.setItemSlot(EquipmentSlot.FEET, new ItemStack(Items.IRON_BOOTS));
+					}
+				});
+				Pictures.look(server, Vec3.atBottomCenterOf(base).add(-1.6, 0.1, 2.6), Vec3.atBottomCenterOf(base).add(-1.6, 0.55, 0));
+				keep(take(context, connection, "baby-skeleton-armor"), "baby-skeleton-armor.png");
+			}
 		}
 		Kit.passed("BabiesLookLikeBabies");
 	}
@@ -240,6 +244,14 @@ public final class BabiesLookLikeBabies implements FabricClientGameTest {
 		skeleton.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(held));
 		Babies.become(skeleton);
 		return skeleton.getId();
+	}
+
+	/** Settled and taken, but left in the run folder: for looking over a change, not for the readme. */
+	private static Path take(ClientGameTestContext context, TestServerConnection connection, String name) {
+		Pictures.settle(context, connection);
+		context.runOnClient(client -> client.gui.hud.getChat().clearMessages(false));
+		context.waitTick();
+		return context.takeScreenshot(TestScreenshotOptions.of(name).withSize(Pictures.WIDTH, Pictures.HEIGHT).disableCounterPrefix());
 	}
 
 	private static void keep(Path shot, String name) {
