@@ -1,5 +1,7 @@
 # Baby Skeletons
 
+<a href="https://fatlard1993.github.io/ender-index/mod/github/fatlard1993/baby-skeletons"><img src="https://fatlard1993.github.io/ender-index/badge.svg" alt="Listed on ender index" height="20"></a>
+
 Now and then a skeleton comes out half-size: frailer, with a weaker bow, still firing whatever its kind fires, and once in a while riding something.
 
 Zombies have had babies for as long as anyone can remember, and they are the most frightening thing a zombie does. Skeletons never got them. This gives every kind of skeleton a baby: a small thing that is harder to hit than it is to kill, and that now and then turns up on a chicken, a goat kid or a frog, the way a baby zombie turns up on a chicken.
