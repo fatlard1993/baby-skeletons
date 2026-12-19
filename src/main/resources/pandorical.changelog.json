@@ -4,6 +4,9 @@
 		"Every so often a skeleton comes out half-size: frailer, still firing whatever its kind fires, and once in a while riding something."
 	],
 	"versions": {
+		"1.1.12": [
+			"The readme shows the mod at work in pictures that each earn their place, cropped to their subject and no heavier than a readme needs."
+		],
 		"1.1.8": [
 			"Bones, a skeleton, meets you in its demo."
 		],
