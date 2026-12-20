@@ -46,3 +46,7 @@ The card is the only place the word appears. A name floating over a wild skeleto
 ## What one looks like
 
 A baby skeleton is shaped like a baby zombie: a big head on a small body, with short legs, standing as tall as a baby zombie beside it. Every kind keeps its own look, painted with its own texture: the stray in its coat, the bogged with its mushrooms (gone once it is sheared), the parched, and the wither skeleton a fifth bigger, as a grown one is. It walks, aims and swings as a skeleton does. Armour is a grown skeleton's, fitted to the baby's shape, and a bow or sword is held at its usual size, as a baby zombie holds one.
+
+## In PvP Dimensions' Guess who
+
+With [PvP Dimensions](https://github.com/fatlard1993/pvp-dimensions) installed, a baby skeleton, stray, bogged and wither skeleton can each be drawn as a suspect in its **Guess who** game, apart from the grown ones: a question about size is worth asking.
